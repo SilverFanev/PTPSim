@@ -1,0 +1,8 @@
+{
+"name": "Classifier",
+"index": "ClassifyTimes",
+"run_range": [0, 0],
+
+"numer_time_resid_low": -3.0,  // [ns] Lower bound time residual for numerator of ratio
+"numer_time_resid_up": 5.0     // [ns] Upper bound time residual for numerator of ratio
+}

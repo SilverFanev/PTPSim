@@ -1,0 +1,44 @@
+# =====================================================================================
+# reference_delta_noVis.mac  --  REFERENCE DELTA, SANS FENETRE (pour MESURER la PCE)
+# =====================================================================================
+# Meme geometrie que reference_delta.mac, mais :
+#   - aucune visualisation (beaucoup plus rapide) ;
+#   - pas de stockage des trajectoires (inutile pour compter les hits, et tres lourd) ;
+#   - 20 evenements x 10 000 photons = ~200 000 photons generes
+#     (meme ordre de grandeur que DELTA-sim : 200 000 photons, graine 42).
+#
+# Resultat a comparer : PCE = 4.33 % (DELTA-sim) et 4.38 % (Valencia / Urena).
+# Incertitude statistique : avec ~200 000 photons et une PCE ~4 %, environ 8000 detections,
+# soit ~1 % relatif. Si tu veux plus de precision, augmente le nombre d'evenements.
+#
+# Lancer depuis un dossier de resultats dedie : output.ntuple.root sera ecrit dans le dossier courant.
+# Fichiers necessaires : voir l'entete de reference_delta.mac.
+# =====================================================================================
+
+/glg4debug/glg4param omit_muon_processes 1.0
+/glg4debug/glg4param omit_hadronic_processes 1.0
+
+/rat/db/set DETECTOR experiment "Ptp"
+/rat/db/set DETECTOR geo_file "Ptp/reference_delta.geo"
+
+/run/initialize
+
+# Trajectoires NON stockees : on veut seulement les hits.
+/tracking/storeTrajectory 0
+
+# Ecrit un ntuple avec les hits ; "update 1" = affiche l'avancement a chaque evenement (il n'y en a que 20).
+/rat/proc count
+/rat/procset update 1
+/rat/proclast outntuple
+/rat/procset file "reference_changed_thickness_of_sipms_vide_to_glass.ntuple.root"
+# Source : 10 000 photons VUV (moyenne de Poisson) a chaque evenement, 0.1 mm devant le pTP.
+#/generator/add combo pbomb:point:poisson
+#/generator/vtx/set 5000 128
+#/generator/pos/set  10.00025 225.0 247.5
+
+/generator/add combo gun2:fill:poisson
+/generator/vtx/set opticalphoton -1 0 0 90 9.686e-6 9.686e-6
+/generator/pos/set 10.00025 225.0 247.5
+
+
+/run/beamOn 200000

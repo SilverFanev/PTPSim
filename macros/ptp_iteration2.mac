@@ -1,0 +1,68 @@
+# Iteration 2: test du pTP accole a une plaque de silice fondue.
+# Les materiaux LAr et PTP restent ceux deja utilises par All.mac.
+# Cette etape ne contient pas encore le PMMA-BBT, les reflecteurs ni les SiPM.
+#
+# La plaque de silice est placee sur la face +X du pTP. Les photons VUV de
+# 128 nm sont emis dans le LAr; ceux que le pTP reemet vers +X peuvent entrer
+# dans la silice. L'interface silice/LAr peut alors les guider par TIR.
+
+# Ignore les processus qui ne contribuent pas au test optique.
+/glg4debug/glg4param omit_muon_processes 1.0
+/glg4debug/glg4param omit_hadronic_processes 1.0
+
+# Charge la geometrie specifique a cette deuxieme iteration.
+/rat/db/set DETECTOR experiment "Ptp"
+/rat/db/set DETECTOR geo_file "Ptp/ptp_iteration2.geo"
+
+# Construit les volumes et les proprietes des materiaux.
+/run/initialize
+
+# Enregistre les points le long des trajectoires pour permettre de les afficher.
+/tracking/storeTrajectory 1
+/tracking/FillPointCont 1
+
+# Lance la fenetre Qt de visualisation Geant4.
+/vis/open OGLSQt
+/vis/viewer/set/background 0.97 0.97 0.97
+/vis/scene/create
+
+# Couleurs des trajectoires selon l'energie cinetique:
+# - VUV a 128 nm: intervalle 6.5-10.5 eV, bleu;
+# - photons reemis par le pTP (~340 nm): intervalle 3.0-6.5 eV, orange.
+/vis/modeling/trajectories/create/drawByAttribute
+/vis/modeling/trajectories/drawByAttribute-0/setAttribute IKE
+/vis/modeling/trajectories/drawByAttribute-0/addInterval VUV 6.5 eV 10.5 eV
+/vis/modeling/trajectories/drawByAttribute-0/addInterval PTP 3.0 eV 6.5 eV
+/vis/modeling/trajectories/drawByAttribute-0/VUV/setLineColourRGBA 0.00 0.45 0.70 1.0
+/vis/modeling/trajectories/drawByAttribute-0/PTP/setLineColourRGBA 0.84 0.37 0.00 1.0
+/vis/modeling/trajectories/select drawByAttribute-0
+
+# Affiche les volumes et les trajectoires. La vue est en perspective sur la
+# pile; un zoom peut etre necessaire pour distinguer la plaque mince.
+/vis/scene/add/trajectories rich smooth
+/vis/scene/add/volume
+/vis/scene/add/hits
+/vis/sceneHandler/attach
+/vis/viewer/set/upVector 0.0 0.0 1.0
+/vis/viewer/set/viewpointThetaPhi -90 135
+/vis/viewer/set/style s
+/vis/viewer/set/lineWidth 3
+/vis/scene/endOfEventAction accumulate
+
+# Enregistre les donnees au format ROOT RAT complet dans output.root.
+# Lance ce macro depuis un dossier resultat dedie pour ne pas ecraser un ancien
+# fichier du meme nom.
+/rat/proc count
+/rat/procset update 1
+/rat/proclast outroot
+
+# Source ponctuelle de photons a 128 nm, dans le LAr, a x=-5.101 mm.
+# Cette position conserve le reglage de l'iteration 1 (0.1 mm avant le pTP).
+# L'emission de pbomb est isotrope: seule une partie des photons va vers le pTP.
+/generator/add combo pbomb:point:poisson
+/generator/vtx/set 100 128
+/generator/pos/set -5.101 0.0 0.0
+
+# Petit echantillon de controle: 4 evenements de 100 photons chacun.
+# Reduire le premier nombre ci-dessus si la visualisation devient trop chargee.
+/run/beamOn 4

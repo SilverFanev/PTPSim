@@ -84,6 +84,7 @@ nmaterials: 0,
 elements: ["Carbon", "Hydrogen", "Oxygen"],
 elemprop: [0.60, 0.08, 0.32]
 }
+
 {
 name: "MATERIAL",
 index: "acrylic_uvt_nakano",
@@ -95,6 +96,7 @@ nmaterials: 0,
 elements: ["Carbon", "Hydrogen", "Oxygen"],
 elemprop: [0.60, 0.08, 0.32]
 }
+
 {
 name: "MATERIAL",
 index: "acrylic_uvtran",
@@ -106,6 +108,7 @@ nmaterials: 0,
 elements: ["Hydrogen", "Carbon", "Oxygen"],
 elemprop: [0.0703, 0.558, 0.3717],
 }
+
 {
 name: "MATERIAL",
 index: "photocathode_sipm",
@@ -118,3 +121,101 @@ elements: ["Potassium"],
 elemprop: [1.0],
 }
 
+{
+  name: "MATERIAL",
+  index: "delta_lar",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  density: 1.40,
+  nelements: 1,
+  nmaterials: 0,
+  elements: ["Argon"],
+  elemprop: [1.0]
+}
+
+{
+name: "MATERIAL",
+index: "PTP",
+valid_begin: [0, 0],
+valid_end: [0, 0],
+density: 1.23,             // typical density for an organic scintillator in g/cm³
+nelements: 2,
+nmaterials: 0,
+elements: ["Hydrogen", "Carbon"],
+// PTP is C18H14
+elemprop: [0.061, 0.939]
+}
+
+
+{
+  name: "MATERIAL",
+  index: "delta_ptp",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  density: 1.24,
+  nelements: 2,
+  nmaterials: 0,
+  elements: ["Hydrogen", "Carbon"],
+  elemprop: [0.061, 0.939]
+}
+
+
+{
+  name: "MATERIAL",
+  index: "delta_pmma_bbt",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  density: 1.19,
+  nelements: 3,
+  nmaterials: 0,
+  elements: ["Hydrogen", "Carbon", "Oxygen"],
+  elemprop: [0.080538, 0.599848, 0.319614]
+}
+
+{
+  name: "MATERIAL",
+  index: "delta_fused_silica",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  density: 2.20,
+  nelements: 2,
+  nmaterials: 0,
+  elements: ["Silicon", "Oxygen"],
+  elemprop: [0.4675, 0.5325]
+}
+
+{
+  name: "MATERIAL",
+  index: "delta_ptfe",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  density: 0.60,
+  nelements: 2,
+  nmaterials: 0,
+  elements: ["Carbon", "Fluorine"],
+  elemprop: [0.24018, 0.75982]
+}
+
+{
+  name: "MATERIAL",
+  index: "delta_esr",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  density: 1.35,
+  nelements: 3,
+  nmaterials: 0,
+  elements: ["Hydrogen", "Carbon", "Oxygen"],
+  elemprop: [0.0416, 0.6942, 0.2642]
+}
+
+{
+  name: "MATERIAL",
+  index: "advanced_delta_sipm_surface",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  density: 5.0,
+  nelements: 1,
+  nmaterials: 0,
+  elements: ["Potassium"],
+  elemprop: [1.0]
+}

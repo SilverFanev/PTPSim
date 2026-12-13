@@ -1,0 +1,55 @@
+# First Advanced DELTA optical simulation.
+# Approximate emission and PDE spectra are documented in ratdb/AdvancedDelta.ratdb.
+
+/glg4debug/glg4param omit_muon_processes 1.0
+/glg4debug/glg4param omit_hadronic_processes 1.0
+
+/rat/db/set DETECTOR experiment "Ptp"
+/rat/db/set DETECTOR geo_file "Ptp/advanced_delta.geo"
+
+# Baseline pTP surface: polished. For a rough comparison, use finish "ground"
+# and sigma_alpha 0.1 (radians) here instead.
+/rat/db/set GEO[PTP] surface_type "dielectric_dielectric"
+/rat/db/set GEO[PTP] finish "polished"
+/rat/db/set GEO[PTP] model "unified"
+/rat/db/set GEO[PTP] polish 1.0
+/rat/db/set GEO[PTP] sigma_alpha 0.0
+
+/run/initialize
+/tracking/storeTrajectory 1
+/tracking/FillPointCont 1
+
+/vis/open OGLSQt
+/vis/viewer/set/background 0.97 0.97 0.97
+/vis/scene/create
+
+/vis/modeling/trajectories/create/drawByAttribute
+/vis/modeling/trajectories/drawByAttribute-0/setAttribute IKE
+/vis/modeling/trajectories/drawByAttribute-0/addInterval VUV 6.5 eV 10.5 eV
+/vis/modeling/trajectories/drawByAttribute-0/addInterval PTP 3.0 eV 6.5 eV
+/vis/modeling/trajectories/drawByAttribute-0/addInterval BBT 2.2 eV 3.0 eV
+/vis/modeling/trajectories/drawByAttribute-0/VUV/setLineColourRGBA 0.00 0.45 0.70 1.0
+/vis/modeling/trajectories/drawByAttribute-0/PTP/setLineColourRGBA 0.84 0.37 0.00 1.0
+/vis/modeling/trajectories/drawByAttribute-0/BBT/setLineColourRGBA 0.00 0.62 0.45 1.0
+/vis/modeling/trajectories/select drawByAttribute-0
+/vis/scene/add/trajectories rich smooth
+/vis/scene/add/volume
+/vis/scene/add/hits
+/vis/sceneHandler/attach
+/vis/viewer/set/upVector 0.0 0.0 1.0
+/vis/viewer/set/viewpointThetaPhi -90 135
+/vis/viewer/set/style s
+/vis/viewer/set/lineWidth 2
+/vis/scene/endOfEventAction accumulate
+
+/rat/proc count
+/rat/procset update 1
+/rat/proclast outntuple
+
+# The photon bomb samples positions uniformly inside genVol and emits
+# isotropically in 4pi; photons aimed away from the detector are also tracked.
+/generator/add combo pbomb:fill:poisson
+/generator/vtx/set 100 128
+/generator/pos/set 0.0 30.5005 0.0
+
+/run/beamOn 1

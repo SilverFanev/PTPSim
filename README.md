@@ -173,6 +173,7 @@ Now run the simulation. The `ptp` executable takes a macro file:
 ptp ptp.mac                 # run the simulation in batch mode
 ptp --vis vis.mac           # open the interactive 3-D visualizer (polished geometry)
 ptp --vis vis_ground.mac    # same, for the ground-finish geometry
+ptp --vis macros/advanced_delta.mac  # first Advanced DELTA optical simulation
 ```
 
 Output is written to a `.root` file (see the `/rat/procset` lines inside the
@@ -203,6 +204,16 @@ should not be committed.
 
 To change the detector geometry or materials, edit the files under `ratdb/` and
 re-run — no recompile of C++ needed for geometry/material changes.
+
+The initial Advanced DELTA model is defined by
+`ratdb/Ptp/advanced_delta.geo`, `ratdb/AdvancedDelta.ratdb`,
+`ratdb/PMT_advanced_delta.ratdb`, and
+`ratdb/Ptp/PMTINFO_advanced_delta.ratdb`. Its emission and PDE curves are
+first-pass approximations between the supplied peak values; update them when
+tabulated measurements become available. SiPM package depth and the LAr
+optical attenuation are also provisional. The pmtarray model uses an 8 mm square
+package (the current SiPM constructor is square); the stated 8.26 mm vertical
+span is therefore approximated, leaving about 0.125 mm uncovered at each end.
 
 ---
 

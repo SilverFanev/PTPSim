@@ -24,21 +24,38 @@ drawstyle: "solid"
 }
 // Daughter layer: Substrate (Acrylic) (6 mm thick → half-thickness = 3 mm)
 // Positioned on the leftmost side of the layered structure.
-// It extends from x = -12.5 to -6.5 mm (center at -9.5 mm).
+// It extends from x = -12.5 to -6.5 mm (center at -9.5 mm)
+// {
+//   name: "GEO",
+//   index: "substrate",
+//   valid_begin: [0.0, 0.0],
+//   valid_end: [0.0, 0.0],
+//   mother: "inner_surface",
+//   type: "box",
+//   size: [3.0, 225.0, 247.5],
+//   position: [-9.5, 0.0, 0.0],
+//   material: "acrylic_uvt_nakano",
+//   material: "Acrylic",
+//   color:[0.0, 1.0, 0.0, 0.1],
+//   drawstyle: "solid",
+// }
+
+
 {
   name: "GEO",
-  index: "substrate",
+  index: "WLS",
   valid_begin: [0.0, 0.0],
   valid_end: [0.0, 0.0],
   mother: "inner_surface",
   type: "box",
   size: [3.0, 225.0, 247.5],
   position: [-9.5, 0.0, 0.0],
-  //material: "acrylic_uvt_nakano",
-  material: "Acrylic",
-  color:[0.0, 1.0, 0.0, 0.1],
-  drawstyle: "solid",
+  material: "eljen_WLSP", // Pre-defined in ratpac-two
+  //material: "EJ286", // Manually defined
+  color:[0.0, 0.0, 1.0, 0.0]
+  drawstyle: "solid"
 }
+
 #generation_volume, where the photon are generated
 {
   name: "GEO",
@@ -81,20 +98,20 @@ drawstyle: "solid"
 // Daughter layer: WLS (6 mm thick → half-thickness = 3 mm)
 // Positioned such that it does not touch the PTP/Substrate layer, leaving a 2 mm gap (LAr will fill in this gap).
 // Here, WLS is centered at x = -1.5 mm, so it extends from -4.5 to 1.5 mm.
-{
-  name: "GEO",
-  index: "WLS",
-  valid_begin: [0.0, 0.0],
-  valid_end: [0.0, 0.0],
-  mother: "inner_surface",
-  type: "box",
-  size: [3.0, 225.0, 247.5],
-  position: [-1.5, 0.0, 0.0],
-  material: "eljen_WLSP", // Pre-defined in ratpac-two
-  //material: "EJ286", // Manually defined
-  color:[0.0, 0.0, 1.0, 0.0]
-  drawstyle: "solid"
-}
+// {
+//   name: "GEO",
+//   index: "WLS",
+//   valid_begin: [0.0, 0.0],
+//   valid_end: [0.0, 0.0],
+//   mother: "inner_surface",
+//   type: "box",
+//   size: [3.0, 225.0, 247.5],
+//   position: [-1.5, 0.0, 0.0],
+//   material: "eljen_WLSP", // Pre-defined in ratpac-two
+//   //material: "EJ286", // Manually defined
+//   color:[0.0, 0.0, 1.0, 0.0]
+//   drawstyle: "solid"
+// }
 
 //{
 //  name: "GEO",
@@ -228,6 +245,7 @@ drawstyle: "solid"
   color: [0.8, 0.8, 0.8, 0.3] 
   orientation: "manual",
  }
+ 
  {
   name: "GEO",
   index: "reflector2",

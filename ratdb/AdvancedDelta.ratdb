@@ -1,0 +1,204 @@
+{
+  name: "MATERIAL",
+  index: "delta_lar",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  density: 1.40,
+  nelements: 1,
+  nmaterials: 0,
+  elements: ["Argon"],
+  elemprop: [1.0]
+}
+
+{
+  name: "OPTICS",
+  index: "delta_lar",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  RINDEX_option: "wavelength",
+  RINDEX_value1: [100.0, 127.0, 128.0, 129.0, 200.0, 350.0, 430.0, 800.0],
+  RINDEX_value2: [1.24, 1.24, 1.24, 1.24, 1.24, 1.24, 1.24, 1.24],
+  ABSLENGTH_option: "wavelength",
+  ABSLENGTH_value1: [100.0, 127.0, 128.0, 129.0, 200.0, 350.0, 430.0, 800.0],
+  ABSLENGTH_value2: [1000.0, 1000.0, 1000.0, 1000.0, 50000.0, 100000.0, 100000.0, 100000.0],
+  RSLENGTH_option: "wavelength",
+  RSLENGTH_value1: [100.0, 128.0, 200.0, 300.0, 400.0, 500.0, 700.0, 900.0],
+  RSLENGTH_value2: [340.0, 900.0, 5370.0, 27200.0, 86000.0, 209900.0, 805500.0, 2203100.0],
+  PROPERTY_LIST: ["RINDEX", "ABSLENGTH", "RSLENGTH"]
+}
+
+{
+  name: "MATERIAL",
+  index: "delta_ptp",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  density: 1.24,
+  nelements: 2,
+  nmaterials: 0,
+  elements: ["Hydrogen", "Carbon"],
+  elemprop: [0.061, 0.939]
+}
+
+{
+  name: "OPTICS",
+  index: "delta_ptp",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  surface: 1,
+  finish: "polished",
+  model: "unified",
+  type: "dielectric_dielectric",
+  polish: 1.0,
+  LIGHT_YIELD: 0.0,
+  RINDEX_option: "wavelength",
+  RINDEX_value1: [106.0, 128.0, 160.0, 300.0, 328.0, 350.0, 400.0, 434.0, 530.0, 800.0],
+  RINDEX_value2: [1.65, 1.65, 1.65, 1.65, 1.65, 1.65, 1.65, 1.65, 1.65, 1.65],
+  ABSLENGTH_option: "wavelength",
+  ABSLENGTH_value1: [106.0, 128.0, 160.0, 200.0, 300.0, 328.0, 350.0, 400.0, 434.0, 800.0],
+  ABSLENGTH_value2: [0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 100000.0, 100000.0, 100000.0, 100000.0, 100000.0],
+  RSLENGTH_option: "wavelength",
+  RSLENGTH_value1: [100.0, 328.0, 434.0, 800.0],
+  RSLENGTH_value2: [2.75, 2.75, 2.75, 2.75],
+  SCINTILLATION_WLS_option: "dy_dwavelength",
+  SCINTILLATION_WLS_value1: [328.0, 340.0, 350.0, 365.0, 380.0, 400.0, 434.0, 450.0],
+  SCINTILLATION_WLS_value2: [0.0, 0.25, 1.0, 0.7, 0.35, 0.1, 0.0, 0.0],
+  REEMISSION_PROB_option: "wavelength",
+  REEMISSION_PROB_value1: [100.0, 128.0, 254.0, 300.0, 800.0],
+  REEMISSION_PROB_value2: [0.82, 0.82, 0.82, 0.82, 0.82],
+  PROPERTY_LIST: ["LIGHT_YIELD", "RINDEX", "ABSLENGTH", "RSLENGTH", "SCINTILLATION_WLS", "REEMISSION_PROB"]
+}
+
+{
+  name: "MATERIAL",
+  index: "delta_pmma_bbt",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  density: 1.19,
+  nelements: 3,
+  nmaterials: 0,
+  elements: ["Hydrogen", "Carbon", "Oxygen"],
+  elemprop: [0.080538, 0.599848, 0.319614]
+}
+
+{
+  name: "OPTICS",
+  index: "delta_pmma_bbt",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  LIGHT_YIELD: 0.0,
+  RINDEX_option: "wavelength",
+  RINDEX_value1: [250.0, 328.0, 350.0, 400.0, 430.0, 450.0, 530.0, 800.0],
+  RINDEX_value2: [1.49, 1.49, 1.49, 1.49, 1.49, 1.49, 1.49, 1.49],
+  ABSLENGTH_option: "wavelength",
+  ABSLENGTH_value1: [250.0, 300.0, 328.0, 350.0, 370.0, 400.0, 410.0, 430.0, 450.0, 530.0, 800.0],
+  ABSLENGTH_value2: [2.7, 2.7, 2.7, 2.7, 5.0, 50.0, 250.0, 2000.0, 2000.0, 2000.0, 2000.0],
+  SCINTILLATION_WLS_option: "dy_dwavelength",
+  SCINTILLATION_WLS_value1: [400.0, 410.0, 420.0, 435.0, 450.0, 470.0, 500.0, 530.0, 550.0],
+  SCINTILLATION_WLS_value2: [0.0, 0.3, 0.75, 1.0, 0.8, 0.5, 0.15, 0.02, 0.0],
+  REEMISSION_PROB_option: "wavelength",
+  REEMISSION_PROB_value1: [250.0, 300.0, 350.0, 400.0, 800.0],
+  REEMISSION_PROB_value2: [0.9, 0.9, 0.9, 0.9, 0.9],
+  PROPERTY_LIST: ["LIGHT_YIELD", "RINDEX", "ABSLENGTH", "SCINTILLATION_WLS", "REEMISSION_PROB"]
+}
+
+{
+  name: "MATERIAL",
+  index: "delta_fused_silica",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  density: 2.20,
+  nelements: 2,
+  nmaterials: 0,
+  elements: ["Silicon", "Oxygen"],
+  elemprop: [0.4675, 0.5325]
+}
+
+{
+  name: "OPTICS",
+  index: "delta_fused_silica",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  RINDEX_option: "wavelength",
+  RINDEX_value1: [128.0, 160.0, 200.0, 300.0, 350.0, 430.0, 800.0],
+  RINDEX_value2: [1.46, 1.46, 1.46, 1.46, 1.46, 1.46, 1.46],
+  ABSLENGTH_option: "wavelength",
+  ABSLENGTH_value1: [128.0, 160.0, 200.0, 300.0, 350.0, 430.0, 800.0],
+  ABSLENGTH_value2: [0.1, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0],
+  PROPERTY_LIST: ["RINDEX", "ABSLENGTH"]
+}
+
+{
+  name: "MATERIAL",
+  index: "delta_ptfe",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  density: 0.60,
+  nelements: 2,
+  nmaterials: 0,
+  elements: ["Carbon", "Fluorine"],
+  elemprop: [0.24018, 0.75982]
+}
+
+{
+  name: "OPTICS",
+  index: "delta_ptfe",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  surface: 1,
+  finish: "ground",
+  model: "unified",
+  type: "dielectric_metal",
+  polish: 0.0,
+  REFLECTIVITY_option: "wavelength",
+  REFLECTIVITY_value1: [100.0, 350.0, 430.0, 800.0],
+  REFLECTIVITY_value2: [0.98, 0.98, 0.98, 0.98],
+  PROPERTY_LIST: ["REFLECTIVITY"]
+}
+
+{
+  name: "MATERIAL",
+  index: "delta_esr",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  density: 1.35,
+  nelements: 3,
+  nmaterials: 0,
+  elements: ["Hydrogen", "Carbon", "Oxygen"],
+  elemprop: [0.0416, 0.6942, 0.2642]
+}
+
+{
+  name: "OPTICS",
+  index: "delta_esr",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  surface: 1,
+  finish: "polished",
+  model: "unified",
+  type: "dielectric_metal",
+  polish: 1.0,
+  REFLECTIVITY_option: "wavelength",
+  REFLECTIVITY_value1: [100.0, 350.0, 430.0, 800.0],
+  REFLECTIVITY_value2: [0.98, 0.98, 0.98, 0.98],
+  PROPERTY_LIST: ["REFLECTIVITY"]
+}
+
+{
+  name: "OPTICS",
+  index: "advanced_delta_sipm_surface",
+  valid_begin: [0, 0],
+  valid_end: [0, 0],
+  photocathode: 1,
+  EFFICIENCY_option: "wavelength",
+  EFFICIENCY_value1: [250.0, 300.0, 328.0, 350.0, 380.0, 400.0, 430.0, 450.0, 480.0, 500.0, 530.0, 600.0, 700.0, 800.0],
+  EFFICIENCY_value2: [0.0, 0.1, 0.35, 0.50, 0.48, 0.56, 0.63, 0.61, 0.52, 0.42, 0.25, 0.08, 0.01, 0.0],
+  RINDEX_option: "wavelength",
+  RINDEX_value1: [250.0, 400.0, 800.0],
+  RINDEX_value2: [1.5, 1.5, 1.5],
+  KINDEX_option: "wavelength",
+  KINDEX_value1: [250.0, 400.0, 800.0],
+  KINDEX_value2: [0.1, 0.1, 0.1],
+  THICKNESS_value1: [188.0, 0.0],
+  THICKNESS_value2: [26e-6, 26e-6],
+  PROPERTY_LIST: ["EFFICIENCY", "RINDEX", "KINDEX", "THICKNESS"]
+}

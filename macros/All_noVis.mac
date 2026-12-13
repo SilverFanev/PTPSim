@@ -1,0 +1,61 @@
+#------------------------------------------------------------
+# every thing
+# fire a 128nm gun type photon
+#------------------------------------------------------------
+
+/glg4debug/glg4param omit_muon_processes  1.0
+/glg4debug/glg4param omit_hadronic_processes  1.0
+
+#set the detector parameters
+/rat/db/set DETECTOR experiment "Ptp"
+/rat/db/set DETECTOR geo_file "Ptp/All.geo"
+
+/rat/db/set GEO[LAr_main] material "LAr"
+
+
+/rat/db/set GEO[PTP] surface_type "dielectric_dielectric"
+/rat/db/set GEO[PTP] finish "polished"
+/rat/db/set GEO[PTP] model "unified"
+/rat/db/set GEO[PTP] polish 1.0
+/rat/db/set GEO[PTP] sigma_alpha 0.0
+
+#/rat/db/set GEO[PTP] position [-2.998,0.0,0.0] # in mm
+#/rat/db/set GEO[PTP] box_length 0.002 # 2um thickness
+/rat/db/set GEO[PTP] coating_material "PTP"
+/rat/db/set GEO[PTP] material "PTP"
+
+
+# what are this thing even doing
+
+/rat/db/set GEO[reflector_zpos] material "Reflect"
+/rat/db/set GEO[reflector_zneg] material "Reflect"
+/rat/db/set GEO[reflector_ypos] material "Reflect"
+/rat/db/set GEO[reflector_yneg] material "Reflect"
+/rat/db/set GEO[reflector] material "Reflect"
+
+
+/run/initialize
+#/tracking/storeTrajectory 1
+
+# BEGIN EVENT LOOP
+/rat/proc splitevdaq
+/rat/proc count
+/rat/procset update 10
+
+/rat/proclast outntuple
+
+##### GENERATORS #################
+
+/generator/add combo pbomb:point:poisson
+/generator/vtx/set 1000 128
+/generator/pos/set -14.701 0.0 0.0 
+
+##### RUN ###########
+/run/beamOn 1000
+
+
+
+
+
+
+

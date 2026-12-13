@@ -18,7 +18,7 @@
 # Polished baseline: do not override the geometry's `finish: "polished"`.
 /rat/db/set GEO[PTP] model "unified"
 /rat/db/set GEO[PTP] surface_type "dielectric_dielectric"
-/rat/db/set GEO[PTP] polish 1.0  									###Where is this one used
+/rat/db/set GEO[PTP] polish 1.0
 /rat/db/set GEO[PTP] sigma_alpha 0.0
 
 # VISUALIZATION-ONLY EXAGGERATION (500x): pTP rendered as 1 mm (vs physical 2 um)

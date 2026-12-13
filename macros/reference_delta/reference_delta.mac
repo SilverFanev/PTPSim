@@ -1,0 +1,94 @@
+# =====================================================================================
+# reference_delta.mac  --  REFERENCE DELTA, AVEC VISUALISATION (pour VOIR ce qui se passe)
+# =====================================================================================
+# A quoi sert ce macro
+#   Lance un petit nombre de photons (10 evenements de 500 photons) dans la geometrie
+#   reference_delta.geo et ouvre la fenetre Geant4 pour regarder les trajectoires.
+#   Pour une mesure de PCE avec de la statistique, utilise plutot reference_delta_noVis.mac.
+#
+# Fichiers necessaires (tous dans le dossier "Ptp", a cote de ptp.ratdb) :
+#   - reference_delta.geo         la geometrie
+#   - reference_delta_sipm.ratdb  les 54 SiPM (modele PMT + positions PMTINFO_reference)
+#   - ptp.ratdb                   les tables optiques (LAr, PTP, PMMA-BBT, silice, ESR, surface SiPM)
+#   - MATERIALS_ptp.ratdb         les materiaux
+#
+# Comment lancer (depuis un dossier de resultats dedie, pour ne pas ecraser tes fichiers) :
+#   rat reference_delta.mac            (ou ton executable "ptp", comme d'habitude)
+#
+# Couleurs des trajectoires : bleu = VUV 128 nm ; orange = lumiere du pTP (~350 nm) ;
+#                             vert = lumiere du PMMA-BBT (~435 nm).
+# =====================================================================================
+
+# Ignore les processus inutiles pour un test purement optique (gain de temps).
+/glg4debug/glg4param omit_muon_processes 1.0
+/glg4debug/glg4param omit_hadronic_processes 1.0
+
+# Choix du detecteur et de la geometrie. Si tu changes de geometrie, c'est ICI.
+/rat/db/set DETECTOR experiment "Ptp"
+/rat/db/set DETECTOR geo_file "Ptp/reference_delta.geo"
+
+# Construit tout (volumes, materiaux, surfaces optiques, SiPM). Les erreurs de geometrie
+# ou de table RATDB apparaissent a cette ligne.
+/run/initialize
+
+# Garde les trajectoires pour pouvoir les dessiner.
+/tracking/storeTrajectory 1
+/tracking/FillPointCont 1
+
+# ---------------------- Fenetre de visualisation ----------------------
+/vis/open OGLSQt
+/vis/viewer/set/background 0.97 0.97 0.97
+/vis/scene/create
+
+# Couleur d'une trajectoire selon l'ENERGIE du photon :
+#   6.5 - 10.5 eV  = VUV (128 nm = 9.7 eV)          -> bleu
+#   3.2 -  4.2 eV  = emission du pTP (~350 nm)      -> orange
+#   2.2 -  3.1 eV  = emission du PMMA (~435 nm)     -> vert
+/vis/modeling/trajectories/create/drawByAttribute
+/vis/modeling/trajectories/drawByAttribute-0/setAttribute IKE
+/vis/modeling/trajectories/drawByAttribute-0/addInterval VUV 6.5 eV 10.5 eV
+/vis/modeling/trajectories/drawByAttribute-0/addInterval PTP 3.2 eV 4.2 eV
+/vis/modeling/trajectories/drawByAttribute-0/addInterval PMMA 2.2 eV 3.1 eV
+/vis/modeling/trajectories/drawByAttribute-0/VUV/setLineColourRGBA 0.00 0.45 0.70 1.0
+/vis/modeling/trajectories/drawByAttribute-0/PTP/setLineColourRGBA 0.84 0.37 0.00 1.0
+/vis/modeling/trajectories/drawByAttribute-0/PMMA/setLineColourRGBA 0.10 0.60 0.25 1.0
+/vis/modeling/trajectories/select drawByAttribute-0
+
+# Affiche les trajectoires, les volumes et les hits des SiPM.
+/vis/scene/add/trajectories rich smooth
+/vis/scene/add/volume
+/vis/scene/add/hits
+/vis/sceneHandler/attach
+
+# Point de vue (z vers le haut). Zoome avec la molette : la plaque est 450 x 495 mm
+# mais epaisse de 5.5 mm seulement, donc difficile a voir de face.
+/vis/viewer/set/upVector 0.0 0.0 1.0
+/vis/viewer/set/viewpointThetaPhi -90 135
+/vis/viewer/set/style s
+/vis/viewer/set/lineWidth 3
+# Accumule les 10 evenements sur le meme dessin.
+/vis/scene/endOfEventAction accumulate
+
+# ---------------------- Sortie des resultats ----------------------
+# "outntuple" ecrit output.ntuple.root dans le dossier courant (hits des SiPM inclus).
+# PCE = nombre de hits detectes / nombre de photons VUV generes.
+/rat/proc count
+/rat/procset update 1
+/rat/proclast outntuple
+
+# ---------------------- Source de photons ----------------------
+# pbomb:point:poisson = des photons tires depuis UN point, isotropes, en nombre poissonien.
+# 500 = nombre MOYEN de photons par evenement ; 128 = longueur d'onde en nm (scintillation du LAr).
+# Position x = -5.351 mm : 0.1 mm devant le pTP (le pTP est en x = -5.250).
+# Seuls les photons partis vers +x touchent le pTP : environ la moitie est utile.
+# Pour la PCE, divise par le nombre REEL de photons generes (c'est une moyenne, pas un nombre fixe).
+#/generator/add combo pbomb:point:poisson
+#/generator/vtx/set 5 128
+#/generator/pos/set  10.00025 225.0 247.5
+
+/generator/add combo gun2:fill:poisson
+/generator/vtx/set opticalphoton -1 0 0 90 9.686e-6 9.686e-6
+/generator/pos/set 10.00025 225.0 247.5
+
+# 10 evenements x 500 photons = ~5000 photons : suffisant pour VOIR, pas pour mesurer la PCE.
+/run/beamOn 500
